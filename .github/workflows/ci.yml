@@ -30,5 +30,6 @@ jobs:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           password: ${{ secrets.SSH_PASSWORD }}
+          timeout: 120s
           source: "packages/ui/storybook-static"
           target: ${{ secrets.SSH_PATH }}
