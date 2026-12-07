@@ -1,11 +1,12 @@
-import { Meta, StoryObj } from '@storybook/vue3';
 import { html } from 'mhz-helpers';
+
+import preview from '../../../.storybook/preview';
 
 import { PAGE, TOTAL } from './constants';
 
 import { UiPagination } from '@/components';
 
-const meta: Meta<typeof UiPagination> = {
+const meta = preview.meta({
   component: UiPagination,
   args: {
     page: PAGE,
@@ -16,15 +17,13 @@ const meta: Meta<typeof UiPagination> = {
       options: ['en', 'ru'],
     },
   },
-};
+});
 
-export default meta;
-
-export const Primary: StoryObj<typeof UiPagination> = {
+export const Primary = meta.story({
   render: (args) => ({
     components: { UiPagination },
     setup: () => ({ args }),
 
     template: html` <UiPagination v-bind="args" />`,
   }),
-};
+});

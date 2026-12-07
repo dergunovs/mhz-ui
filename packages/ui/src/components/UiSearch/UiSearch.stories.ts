@@ -1,11 +1,12 @@
-import { Meta, StoryObj } from '@storybook/vue3';
 import { html } from 'mhz-helpers';
+
+import preview from '../../../.storybook/preview';
 
 import { MODEL_VALUE, IS_SUCCESS, RESULTS, SEARCH_SCHEME } from './constants';
 
 import { UiSearch } from '@/components';
 
-const meta: Meta<typeof UiSearch> = {
+const meta = preview.meta({
   component: UiSearch,
   args: {
     modelValue: MODEL_VALUE,
@@ -18,11 +19,9 @@ const meta: Meta<typeof UiSearch> = {
       options: ['en', 'ru'],
     },
   },
-};
+});
 
-export default meta;
-
-export const Primary: StoryObj<typeof UiSearch> = {
+export const Primary = meta.story({
   render: (args, { updateArgs }) => ({
     components: { UiSearch },
     setup: () => ({ args, updateArgs }),
@@ -35,4 +34,4 @@ export const Primary: StoryObj<typeof UiSearch> = {
       },
     },
   }),
-};
+});

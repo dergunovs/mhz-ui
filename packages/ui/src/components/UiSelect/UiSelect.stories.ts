@@ -1,11 +1,12 @@
-import { Meta, StoryObj } from '@storybook/vue3';
 import { html } from 'mhz-helpers';
+
+import preview from '../../../.storybook/preview';
 
 import { MODEL_VALUE, IS_FILTER, OPTIONS_OBJECTS } from './constants';
 
 import { UiSelect } from '@/components';
 
-const meta: Meta<typeof UiSelect> = {
+const meta = preview.meta({
   component: UiSelect,
   args: {
     modelValue: MODEL_VALUE,
@@ -17,11 +18,9 @@ const meta: Meta<typeof UiSelect> = {
       options: ['en', 'ru'],
     },
   },
-};
+});
 
-export default meta;
-
-export const Primary: StoryObj<typeof UiSelect> = {
+export const Primary = meta.story({
   render: (args, { updateArgs }) => ({
     components: { UiSelect },
     setup: () => ({ args, updateArgs }),
@@ -34,9 +33,9 @@ export const Primary: StoryObj<typeof UiSelect> = {
       },
     },
   }),
-};
+});
 
-export const Filter: StoryObj<typeof UiSelect> = {
+export const Filter = meta.story({
   render: (args, { updateArgs }) => ({
     components: { UiSelect },
     setup: () => ({ args, updateArgs }),
@@ -49,4 +48,4 @@ export const Filter: StoryObj<typeof UiSelect> = {
       },
     },
   }),
-};
+});

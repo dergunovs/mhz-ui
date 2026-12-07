@@ -1,11 +1,12 @@
-import { Meta, StoryObj } from '@storybook/vue3';
 import { html } from 'mhz-helpers';
+
+import preview from '../../../.storybook/preview';
 
 import { ERROR, LABEL } from './constants';
 
 import { UiField, UiInput } from '@/components';
 
-const meta: Meta<typeof UiField> = {
+const meta = preview.meta({
   component: UiField,
   args: {
     label: LABEL,
@@ -13,11 +14,9 @@ const meta: Meta<typeof UiField> = {
     isRequired: true,
   },
   argTypes: {},
-};
+});
 
-export default meta;
-
-export const Primary: StoryObj<typeof UiField> = {
+export const Primary = meta.story({
   render: (args) => ({
     components: { UiField, UiInput },
     setup: () => ({ args }),
@@ -26,4 +25,4 @@ export const Primary: StoryObj<typeof UiField> = {
       <UiInput modelValue="Text" />
     </UiField>`,
   }),
-};
+});

@@ -1,11 +1,12 @@
-import { Meta, StoryObj } from '@storybook/vue3';
 import { html } from 'mhz-helpers';
+
+import preview from '../../../.storybook/preview';
 
 import { IS_MODEL_VALUE, IS_CONFIRM } from './constants';
 
 import { UiModal, UiButton } from '@/components';
 
-const meta: Meta<typeof UiModal> = {
+const meta = preview.meta({
   component: UiModal,
   args: {
     modelValue: IS_MODEL_VALUE,
@@ -16,11 +17,9 @@ const meta: Meta<typeof UiModal> = {
       options: ['en', 'ru'],
     },
   },
-};
+});
 
-export default meta;
-
-export const Primary: StoryObj<typeof UiModal> = {
+export const Primary = meta.story({
   render: (args, { updateArgs }) => ({
     components: { UiModal, UiButton },
     setup: () => ({ args }),
@@ -36,4 +35,4 @@ export const Primary: StoryObj<typeof UiModal> = {
       },
     },
   }),
-};
+});

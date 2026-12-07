@@ -1,11 +1,12 @@
-import { Meta, StoryObj } from '@storybook/vue3';
 import { html } from 'mhz-helpers';
+
+import preview from '../../../.storybook/preview';
 
 import { LABELS, DATASETS, TITLE, TYPE } from './constants';
 
 import { UiChart } from '@/components';
 
-const meta: Meta<typeof UiChart> = {
+const meta = preview.meta({
   component: UiChart,
   args: {
     labels: LABELS,
@@ -18,15 +19,13 @@ const meta: Meta<typeof UiChart> = {
       options: ['Bar', 'Pie', 'Line'],
     },
   },
-};
+});
 
-export default meta;
-
-export const Primary: StoryObj<typeof UiChart> = {
+export const Primary = meta.story({
   render: (args) => ({
     components: { UiChart },
     setup: () => ({ args }),
 
     template: html` <UiChart v-bind="args" />`,
   }),
-};
+});

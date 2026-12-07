@@ -12,6 +12,7 @@ type TFilteredProps<T> = {
 
 type TComponentProps<T> = Partial<TFilteredProps<ComponentPublicInstance<T>['$props']>>;
 
+// eslint-disable-next-line unicorn/prefer-options-parameter
 export function wrapperFactory<T>(component: Component<T>, props?: TComponentProps<T>, slots?: { default: string }) {
   document.body.innerHTML = '<div id="app"></div>';
 

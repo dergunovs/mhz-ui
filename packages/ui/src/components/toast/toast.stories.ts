@@ -1,21 +1,20 @@
-import { Meta, StoryObj } from '@storybook/vue3';
 import { html } from 'mhz-helpers';
+
+import preview from '../../../.storybook/preview';
 
 import ToastStory from '@/components/toast/ToastStory.vue';
 
-const meta: Meta<typeof ToastStory> = {
+const meta = preview.meta({
   component: ToastStory,
   args: {},
   argTypes: {},
-};
+});
 
-export default meta;
-
-export const Primary: StoryObj<typeof ToastStory> = {
+export const Primary = meta.story({
   render: (args) => ({
     components: { ToastStory },
     setup: () => ({ args }),
 
     template: html` <ToastStory />`,
   }),
-};
+});

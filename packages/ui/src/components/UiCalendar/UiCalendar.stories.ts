@@ -1,13 +1,14 @@
 import { ref } from 'vue';
-import { Meta, StoryObj } from '@storybook/vue3';
 import { html } from 'mhz-helpers';
+
+import preview from '../../../.storybook/preview';
 
 import { EVENTS, LANG } from './constants';
 import { ICalendarEvent } from './interface';
 
 import { UiCalendar, UiModal } from '@/components';
 
-const meta: Meta<typeof UiCalendar> = {
+const meta = preview.meta({
   component: UiCalendar,
   args: {
     events: EVENTS,
@@ -18,11 +19,9 @@ const meta: Meta<typeof UiCalendar> = {
       options: ['en', 'ru'],
     },
   },
-};
+});
 
-export default meta;
-
-export const Primary: StoryObj<typeof UiCalendar> = {
+export const Primary = meta.story({
   render: (args) => ({
     components: { UiCalendar, UiModal },
     setup: () => {
@@ -40,4 +39,4 @@ export const Primary: StoryObj<typeof UiCalendar> = {
     template: html` <UiCalendar v-bind="args" @eventClick="handleEventClick" />
       <UiModal v-model="isShowModal">{{eventContent}}</UiModal>`,
   }),
-};
+});

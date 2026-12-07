@@ -74,7 +74,6 @@ const props = withDefaults(defineProps<IProps>(), {
   label: DEFAULT_LABEL,
   labelSub: DEFAULT_LABEL,
   labelSwitcher: DEFAULT_LABEL,
-  error: false,
 });
 
 const emit = defineEmits<IEmit>();

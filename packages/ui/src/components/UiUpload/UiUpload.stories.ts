@@ -1,11 +1,12 @@
-import { Meta, StoryObj } from '@storybook/vue3';
 import { html } from 'mhz-helpers';
+
+import preview from '../../../.storybook/preview';
 
 import { LABEL } from './constants';
 
 import { UiUpload } from '@/components';
 
-const meta: Meta<typeof UiUpload> = {
+const meta = preview.meta({
   component: UiUpload,
   args: {
     label: LABEL,
@@ -17,11 +18,9 @@ const meta: Meta<typeof UiUpload> = {
       options: ['en', 'ru'],
     },
   },
-};
+});
 
-export default meta;
-
-export const Primary: StoryObj<typeof UiUpload> = {
+export const Primary = meta.story({
   render: (args, { updateArgs }) => {
     let files: File[] = [];
 
@@ -46,9 +45,9 @@ export const Primary: StoryObj<typeof UiUpload> = {
       },
     };
   },
-};
+});
 
-export const SingleFile: StoryObj<typeof UiUpload> = {
+export const SingleFile = meta.story({
   render: (args, { updateArgs }) => ({
     components: { UiUpload },
     setup: () => ({ args, updateArgs }),
@@ -65,4 +64,4 @@ export const SingleFile: StoryObj<typeof UiUpload> = {
       },
     },
   }),
-};
+});

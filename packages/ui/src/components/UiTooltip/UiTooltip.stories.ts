@@ -1,27 +1,34 @@
-import { Meta, StoryObj } from '@storybook/vue3';
-import { html } from 'mhz-helpers';
 import { ref } from 'vue';
+
+import { html } from 'mhz-helpers';
+
+import preview from '../../../.storybook/preview';
 
 import { DEFAULT_POSITION, DEFAULT_SLOT } from './constants';
 
 import { UiTooltip } from '@/components';
 
-const meta: Meta<typeof UiTooltip> = {
+const meta = preview.meta({
   component: UiTooltip,
   args: {
     modelValue: false,
+    target: null,
     position: DEFAULT_POSITION,
   },
   argTypes: {
     position: {
       options: ['top', 'bottom'],
     },
+    target: {
+      control: false,
+      table: {
+        disable: true,
+      },
+    },
   },
-};
+});
 
-export default meta;
-
-export const Primary: StoryObj<typeof UiTooltip> = {
+export const Primary = meta.story({
   render: (args, { updateArgs }) => ({
     components: { UiTooltip },
     setup: () => {
@@ -42,4 +49,4 @@ export const Primary: StoryObj<typeof UiTooltip> = {
       </div>
     `,
   }),
-};
+});

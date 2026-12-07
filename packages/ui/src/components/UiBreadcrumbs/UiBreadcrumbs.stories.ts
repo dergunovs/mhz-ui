@@ -1,11 +1,12 @@
-import { Meta, StoryObj } from '@storybook/vue3';
 import { html } from 'mhz-helpers';
+
+import preview from '../../../.storybook/preview';
 
 import { LINKS } from './constants';
 
 import { UiBreadcrumbs } from '@/components';
 
-const meta: Meta<typeof UiBreadcrumbs> = {
+const meta = preview.meta({
   component: UiBreadcrumbs,
   args: {
     links: LINKS,
@@ -15,15 +16,13 @@ const meta: Meta<typeof UiBreadcrumbs> = {
       options: ['default', 'white'],
     },
   },
-};
+});
 
-export default meta;
-
-export const Primary: StoryObj<typeof UiBreadcrumbs> = {
+export const Primary = meta.story({
   render: (args) => ({
     components: { UiBreadcrumbs },
     setup: () => ({ args }),
 
     template: html` <UiBreadcrumbs v-bind="args" />`,
   }),
-};
+});

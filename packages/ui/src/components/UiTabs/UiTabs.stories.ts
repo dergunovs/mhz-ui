@@ -1,24 +1,21 @@
-import { Meta, StoryObj } from '@storybook/vue3';
 import { html } from 'mhz-helpers';
+
+import preview from '../../../.storybook/preview';
 
 import { TABS } from './constants';
 
 import { UiTabs } from '@/components';
 
-const meta: Meta<typeof UiTabs> = {
+const meta = preview.meta({
   component: UiTabs,
   args: {
     tabs: TABS,
     modelValue: TABS[0].value,
   },
   argTypes: {},
-};
+});
 
-type Story = StoryObj<typeof UiTabs>;
-
-export default meta;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: (args, { updateArgs }) => ({
     components: { UiTabs },
     setup: () => ({ args, updateArgs }),
@@ -31,4 +28,4 @@ export const Primary: Story = {
       },
     },
   }),
-};
+});

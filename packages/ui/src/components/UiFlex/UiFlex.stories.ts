@@ -1,11 +1,12 @@
-import { Meta, StoryObj } from '@storybook/vue3';
 import { html } from 'mhz-helpers';
+
+import preview from '../../../.storybook/preview';
 
 import { FIRST_SLOT, SECOND_SLOT } from './constants';
 
 import { UiFlex } from '@/components';
 
-const meta: Meta<typeof UiFlex> = {
+const meta = preview.meta({
   component: UiFlex,
   args: {},
   argTypes: {
@@ -25,11 +26,9 @@ const meta: Meta<typeof UiFlex> = {
       ],
     },
   },
-};
+});
 
-export default meta;
-
-export const Primary: StoryObj<typeof UiFlex> = {
+export const Primary = meta.story({
   render: (args) => ({
     components: { UiFlex },
     setup: () => ({ args, FIRST_SLOT, SECOND_SLOT }),
@@ -39,4 +38,4 @@ export const Primary: StoryObj<typeof UiFlex> = {
       <div>{{SECOND_SLOT}}</div>
     </UiFlex>`,
   }),
-};
+});

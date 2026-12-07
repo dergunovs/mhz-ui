@@ -1,12 +1,13 @@
-import { Meta, StoryObj } from '@storybook/vue3';
 import { html } from 'mhz-helpers';
+
+import preview from '../../../.storybook/preview';
 
 import { DEFAULT_SLOT } from './constants';
 import IconTest from './icons/test.svg?component';
 
 import { UiButton } from '@/components';
 
-const meta: Meta<typeof UiButton> = {
+const meta = preview.meta({
   component: UiButton,
   args: {},
   argTypes: {
@@ -17,24 +18,22 @@ const meta: Meta<typeof UiButton> = {
       options: ['submit', 'button'],
     },
   },
-};
+});
 
-export default meta;
-
-export const Primary: StoryObj<typeof UiButton> = {
+export const Primary = meta.story({
   render: (args) => ({
     components: { UiButton },
     setup: () => ({ args, DEFAULT_SLOT }),
 
     template: html` <UiButton v-bind="args">{{DEFAULT_SLOT}}</UiButton>`,
   }),
-};
+});
 
-export const Icon: StoryObj<typeof UiButton> = {
+export const Icon = meta.story({
   render: (args) => ({
     components: { UiButton },
     setup: () => ({ args, DEFAULT_SLOT, IconTest }),
 
     template: html` <UiButton v-bind="args" :icon="IconTest">{{DEFAULT_SLOT}}</UiButton>`,
   }),
-};
+});

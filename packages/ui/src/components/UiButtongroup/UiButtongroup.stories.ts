@@ -1,11 +1,12 @@
-import { Meta, StoryObj } from '@storybook/vue3';
 import { html } from 'mhz-helpers';
+
+import preview from '../../../.storybook/preview';
 
 import { isTall, modelValue, options, title, isInput, isScrollable } from './constants';
 
 import { UiButtongroup } from '@/components';
 
-const meta: Meta<typeof UiButtongroup> = {
+const meta = preview.meta({
   component: UiButtongroup,
   args: {
     isTall,
@@ -16,11 +17,9 @@ const meta: Meta<typeof UiButtongroup> = {
     isScrollable,
   },
   argTypes: {},
-};
+});
 
-export default meta;
-
-export const Primary: StoryObj<typeof UiButtongroup> = {
+export const Primary = meta.story({
   render: (args, { updateArgs }) => ({
     components: { UiButtongroup },
     setup: () => ({ args, updateArgs }),
@@ -33,4 +32,4 @@ export const Primary: StoryObj<typeof UiButtongroup> = {
       },
     },
   }),
-};
+});

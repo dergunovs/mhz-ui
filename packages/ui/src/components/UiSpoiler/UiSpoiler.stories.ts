@@ -1,22 +1,21 @@
-import { Meta, StoryObj } from '@storybook/vue3';
 import { html } from 'mhz-helpers';
+
+import preview from '../../../.storybook/preview';
 
 import { TITLE, IS_MODEL_VALUE } from './constants';
 
 import { UiSpoiler } from '@/components';
 
-const meta: Meta<typeof UiSpoiler> = {
+const meta = preview.meta({
   component: UiSpoiler,
   args: {
     title: TITLE,
     modelValue: IS_MODEL_VALUE,
   },
   argTypes: {},
-};
+});
 
-export default meta;
-
-export const Primary: StoryObj<typeof UiSpoiler> = {
+export const Primary = meta.story({
   render: (args, { updateArgs }) => ({
     components: { UiSpoiler },
     setup: () => ({ args, updateArgs }),
@@ -29,4 +28,4 @@ export const Primary: StoryObj<typeof UiSpoiler> = {
       },
     },
   }),
-};
+});

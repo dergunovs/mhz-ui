@@ -1,24 +1,23 @@
-import { Meta, StoryObj } from '@storybook/vue3';
 import { html } from 'mhz-helpers';
+
+import preview from '../../../.storybook/preview';
 
 import { UiCheckbox } from '@/components';
 
-const meta: Meta<typeof UiCheckbox> = {
+const meta = preview.meta({
   component: UiCheckbox,
   args: {
     modelValue: true,
     label: 'Label',
   },
   argTypes: {},
-};
+});
 
-export default meta;
-
-export const Primary: StoryObj<typeof UiCheckbox> = {
+export const Primary = meta.story({
   render: (args) => ({
     components: { UiCheckbox },
     setup: () => ({ args }),
 
     template: html` <UiCheckbox v-bind="args" /> `,
   }),
-};
+});

@@ -1,5 +1,6 @@
-import { Meta, StoryObj } from '@storybook/vue3';
 import { html } from 'mhz-helpers';
+
+import preview from '../../../.storybook/preview';
 
 import { UiSlider } from '@/components';
 
@@ -11,22 +12,20 @@ import thumb1 from '@/components/UiSlider/images/thumb-1.webp';
 import thumb2 from '@/components/UiSlider/images/thumb-2.webp';
 import thumb3 from '@/components/UiSlider/images/thumb-3.webp';
 
-const meta: Meta<typeof UiSlider> = {
+const meta = preview.meta({
   component: UiSlider,
   args: {
     slides: [slide1, slide2, slide3],
     thumbs: [thumb1, thumb2, thumb3],
   },
   argTypes: {},
-};
+});
 
-export default meta;
-
-export const Primary: StoryObj<typeof UiSlider> = {
+export const Primary = meta.story({
   render: (args) => ({
     components: { UiSlider },
     setup: () => ({ args }),
 
     template: html` <UiSlider v-bind="args" />`,
   }),
-};
+});

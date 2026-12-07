@@ -1,11 +1,12 @@
-import { Meta, StoryObj } from '@storybook/vue3';
 import { html } from 'mhz-helpers';
+
+import preview from '../../../.storybook/preview';
 
 import { HEADERS, MODEL_VALUE, DEFAULT_SLOT } from './constants';
 
 import { UiTable } from '@/components';
 
-const meta: Meta<typeof UiTable> = {
+const meta = preview.meta({
   component: UiTable,
   args: {
     headers: HEADERS,
@@ -16,11 +17,9 @@ const meta: Meta<typeof UiTable> = {
       options: ['en', 'ru'],
     },
   },
-};
+});
 
-export default meta;
-
-export const Primary: StoryObj<typeof UiTable> = {
+export const Primary = meta.story({
   render: (args, { updateArgs }) => ({
     components: { UiTable },
     setup: () => ({ args, updateArgs, DEFAULT_SLOT }),
@@ -44,4 +43,4 @@ export const Primary: StoryObj<typeof UiTable> = {
       },
     },
   }),
-};
+});

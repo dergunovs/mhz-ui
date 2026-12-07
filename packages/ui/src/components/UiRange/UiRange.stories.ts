@@ -1,11 +1,12 @@
-import { Meta, StoryObj } from '@storybook/vue3';
 import { html } from 'mhz-helpers';
+
+import preview from '../../../.storybook/preview';
 
 import { MODEL_VALUE, MIN, MAX } from './constants';
 
 import { UiRange } from '@/components';
 
-const meta: Meta<typeof UiRange> = {
+const meta = preview.meta({
   component: UiRange,
   args: {
     modelValue: MODEL_VALUE,
@@ -13,11 +14,9 @@ const meta: Meta<typeof UiRange> = {
     max: MAX,
   },
   argTypes: {},
-};
+});
 
-export default meta;
-
-export const Primary: StoryObj<typeof UiRange> = {
+export const Primary = meta.story({
   render: (args, { updateArgs }) => ({
     components: { UiRange },
     setup: () => ({ args, updateArgs }),
@@ -30,4 +29,4 @@ export const Primary: StoryObj<typeof UiRange> = {
       },
     },
   }),
-};
+});

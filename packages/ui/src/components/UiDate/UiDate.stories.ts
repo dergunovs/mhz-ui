@@ -1,11 +1,12 @@
-import { Meta, StoryObj } from '@storybook/vue3';
 import { html } from 'mhz-helpers';
+
+import preview from '../../../.storybook/preview';
 
 import { DEFAULT_LANG, DEFAULT_MODEL_VALUE, DEFAULT_PLACEHOLDER, IS_DISABLED } from './constants';
 
 import { UiDate } from '@/components';
 
-const meta: Meta<typeof UiDate> = {
+const meta = preview.meta({
   component: UiDate,
   args: {
     modelValue: DEFAULT_MODEL_VALUE,
@@ -18,15 +19,13 @@ const meta: Meta<typeof UiDate> = {
       options: ['en', 'ru'],
     },
   },
-};
+});
 
-export default meta;
-
-export const Primary: StoryObj<typeof UiDate> = {
+export const Primary = meta.story({
   render: (args, { updateArgs }) => ({
     components: { UiDate },
     setup: () => ({ args, updateArgs }),
 
     template: html` <UiDate v-bind="args" @update:modelValue="updateArgs({ modelValue: $event })" />`,
   }),
-};
+});
