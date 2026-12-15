@@ -34,10 +34,10 @@ describe('UiRange', async () => {
 
     expect(minInput.exists()).toBe(true);
     expect(maxInput.exists()).toBe(true);
-    expect(minInput.attributes('min')).toBe(MIN.toString());
-    expect(minInput.attributes('max')).toBe(MAX.toString());
-    expect(minInput.attributes('value')).toBe(MODEL_VALUE[0].toString());
-    expect(maxInput.attributes('value')).toBe(MODEL_VALUE[1].toString());
+    expect(minInput.attributes('min')).toBe(String(MIN));
+    expect(minInput.attributes('max')).toBe(String(MAX));
+    expect(minInput.attributes('value')).toBe(String(MODEL_VALUE[0]));
+    expect(maxInput.attributes('value')).toBe(String(MODEL_VALUE[1]));
   });
 
   it('emits update:modelValue event when min slider value changes', async () => {
@@ -87,7 +87,7 @@ describe('UiRange', async () => {
 
     await wrapper.setProps({ modelValue: newValue });
 
-    expect(wrapper.find(rangeMin).attributes('value')).toBe(newValue[0].toString());
-    expect(wrapper.find(rangeMax).attributes('value')).toBe(newValue[1].toString());
+    expect(wrapper.find(rangeMin).attributes('value')).toBe(String(newValue[0]));
+    expect(wrapper.find(rangeMax).attributes('value')).toBe(String(newValue[1]));
   });
 });

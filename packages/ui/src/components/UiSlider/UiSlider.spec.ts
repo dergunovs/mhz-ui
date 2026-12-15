@@ -48,7 +48,7 @@ describe('UiSlider', async () => {
 
     await wrapper.findAll(sliderThumb)[slideToSet].trigger('click');
 
-    expect(wrapper.find(sliderSlide).attributes('data-slide')).toBe(slideToSet.toString());
+    expect(wrapper.find(sliderSlide).attributes('data-slide')).toBe(String(slideToSet));
   });
 
   it('uses path prefix for images', async () => {

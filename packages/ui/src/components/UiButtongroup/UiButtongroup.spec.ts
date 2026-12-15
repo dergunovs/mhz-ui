@@ -48,7 +48,7 @@ describe('UiButtongroup', async () => {
     await wrapper.setProps({ isScrollable: false });
 
     expect(wrapper.findAll(button)).toHaveLength(options.length);
-    expect(wrapper.find(button).text()).toBe(options[0].toString());
+    expect(wrapper.find(button).text()).toBe(String(options[0]));
     expect(wrapper.find(button).attributes('data-current')).toBe((modelValue === options[0]).toString());
   });
 
@@ -61,14 +61,14 @@ describe('UiButtongroup', async () => {
   });
 
   it('shows input', async () => {
-    expect(wrapper.find(input).attributes('value')).toBe(modelValue.toString());
+    expect(wrapper.find(input).attributes('value')).toBe(String(modelValue));
   });
 
   it('shows input when scrollable', async () => {
     await wrapper.setProps({ isScrollable: true });
 
     expect(wrapper.find(input).exists()).toBe(true);
-    expect(wrapper.find(input).attributes('value')).toBe(modelValue.toString());
+    expect(wrapper.find(input).attributes('value')).toBe(String(modelValue));
   });
 
   it('scrolls to the right by pointer drag', async () => {

@@ -42,7 +42,7 @@ describe('UiBreadcrumbs', async () => {
   it('sets breadcrumb position in meta', async () => {
     const index = 2;
 
-    expect(wrapper.findAll(breadcrumbPosition)[index].attributes('content')).toBe((index + 1).toString());
+    expect(wrapper.findAll(breadcrumbPosition)[index].attributes('content')).toBe(String(index + 1));
   });
 
   it('generates links except last element', async () => {
