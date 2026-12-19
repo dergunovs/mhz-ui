@@ -1,7 +1,7 @@
 {
   "name": "mhz-ui-helpers",
   "description": "mhz-ui and mhz-helpers monorepo",
-  "version": "1.4.47",
+  "version": "1.4.48",
   "author": "Alexandr Dergunov <dergunovs@mail.ru> (https://github.com/dergunovs)",
   "license": "MIT",
   "homepage": "https://ui.9000mhz.ru",
@@ -25,7 +25,7 @@
   },
   "devDependencies": {
     "prettier": "3.10.3",
-    "turbo": "2.11.14"
+    "turbo": "2.11.17"
   },
   "packageManager": "npm@11.21.3",
   "workspaces": [

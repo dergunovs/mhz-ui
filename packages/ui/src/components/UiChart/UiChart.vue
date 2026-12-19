@@ -43,11 +43,14 @@ interface IProps {
   title?: string;
   type?: 'Bar' | 'Pie' | 'Line';
   isShowLegend?: boolean;
+  aspectRatio?: number;
+  isHorizontal?: boolean;
 }
 
 const props = withDefaults(defineProps<IProps>(), {
   type: 'Bar',
   title: '',
+  aspectRatio: 5 / 3,
 });
 
 const chartComponent = computed(() => {
@@ -57,6 +60,7 @@ const chartComponent = computed(() => {
 });
 
 const isShowLegendComputed = computed(() => props.isShowLegend);
+const isHorizontalComputed = computed(() => props.isHorizontal);
 const tickAlign = computed(() => (props.type === 'Line' ? ('inner' as const) : ('center' as const)));
 
 Chart.register(
@@ -88,7 +92,8 @@ const chartData = {
 const chartOptions = {
   animation: false,
   responsive: true,
-  aspectRatio: 5 / 3,
+  indexAxis: isHorizontalComputed.value ? ('y' as const) : ('x' as const),
+  aspectRatio: props.aspectRatio,
   ticks: { precision: 0 },
   scales: {
     x: { ticks: { maxRotation: 0, minRotation: 0, align: tickAlign.value, autoSkipPadding: 30 } },
