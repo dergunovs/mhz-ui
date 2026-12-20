@@ -47,5 +47,26 @@ export const DATASETS = [
   },
 ];
 
+export const PLAIN_DATASETS = [
+  {
+    data: [28, 16, 12, 4, 22, 16, 14],
+    label: 'Грудь',
+  },
+  {
+    data: [4, 6, 0, 2, 2, 0, 6],
+    label: 'Ноги',
+  },
+  {
+    data: [22, 18, 8, 10, 25, 18, 16],
+    label: 'Плечи',
+  },
+  {
+    data: [0, 6, 0, 6, 5, 4, 2],
+    label: 'Пресс',
+  },
+];
+
+export const COLORS = ['#00CED1', '#0000ff', '#C41E3A', '#32CD32', '#DA70D6', '#FF8C00'];
+
 export const TYPE = 'Line';
 export const TITLE = 'Chart title';

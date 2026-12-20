@@ -1,5 +1,5 @@
 <template>
-  <div :class="$style.chart">
+  <div :class="$style.chart" :style="chartStyle">
     <div v-if="props.title" :class="$style.title" data-test="ui-chart-title">{{ props.title }}</div>
 
     <component
@@ -13,7 +13,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, CSSProperties } from 'vue';
 
 import { Bar, Pie, Line } from 'vue-chartjs';
 import {
@@ -28,40 +28,63 @@ import {
   LineElement,
   PointElement,
   Legend,
+  Filler,
 } from 'chart.js';
+import { color } from 'chart.js/helpers';
 
-interface IDataset {
-  data: number[];
-  label?: string;
-  borderColor?: string;
-  backgroundColor?: string;
-}
+import { COLORS } from './constants';
+import { IDataset, TChartType, TLegendPosition } from './interface';
 
 interface IProps {
   labels: string[];
   datasets: IDataset[];
   title?: string;
-  type?: 'Bar' | 'Pie' | 'Line';
+  type?: TChartType;
   isShowLegend?: boolean;
   aspectRatio?: number;
   isHorizontal?: boolean;
+  height?: number;
+  colors?: string[];
+  backgroundColor?: string | string[];
+  borderColor?: string | string[];
+  fillOpacity?: number;
+  pieBorderColor?: string;
+  pieBorderWidth?: number;
+  barThickness?: number;
+  maxBarThickness?: number;
+  barPercentage?: number;
+  categoryPercentage?: number;
+  borderRadius?: number;
+  lineWidth?: number;
+  pointRadius?: number;
+  tension?: number;
+  isDisableGrid?: boolean;
+  isStacked?: boolean;
+  legendPosition?: TLegendPosition;
+  isDisableTooltip?: boolean;
 }
 
 const props = withDefaults(defineProps<IProps>(), {
   type: 'Bar',
   title: '',
   aspectRatio: 5 / 3,
+  height: undefined,
+  colors: () => [...COLORS],
+  backgroundColor: undefined,
+  borderColor: undefined,
+  fillOpacity: 0,
+  pieBorderColor: undefined,
+  pieBorderWidth: 2,
+  barThickness: undefined,
+  maxBarThickness: undefined,
+  barPercentage: 0.9,
+  categoryPercentage: 0.8,
+  borderRadius: 0,
+  lineWidth: 3.2,
+  pointRadius: 4,
+  tension: 0.3,
+  legendPosition: 'bottom',
 });
-
-const chartComponent = computed(() => {
-  if (props.type === 'Pie') return Pie;
-
-  return props.type === 'Line' ? Line : Bar;
-});
-
-const isShowLegendComputed = computed(() => props.isShowLegend);
-const isHorizontalComputed = computed(() => props.isHorizontal);
-const tickAlign = computed(() => (props.type === 'Line' ? ('inner' as const) : ('center' as const)));
 
 Chart.register(
   Title,
@@ -73,36 +96,89 @@ Chart.register(
   ArcElement,
   LineElement,
   PointElement,
-  Legend
+  Legend,
+  Filler
 );
 
-Chart.defaults.font.family = 'base';
-Chart.defaults.borderColor = '#ddd';
-Chart.defaults.color = '#888';
-Chart.defaults.elements.point.radius = 4;
-Chart.defaults.elements.point.hoverRadius = 5;
-Chart.defaults.elements.line.borderWidth = 3.2;
-Chart.defaults.elements.line.tension = 0.3;
+const chartComponent = computed(() => {
+  if (props.type === 'Pie') return Pie;
 
-const chartData = {
+  return props.type === 'Line' ? Line : Bar;
+});
+
+const tickAlign = computed(() => (props.type === 'Line' ? ('inner' as const) : ('center' as const)));
+
+const chartStyle = computed<CSSProperties | undefined>(() =>
+  props.height ? { height: `${props.height}px` } : undefined
+);
+
+const chartData = computed(() => ({
   labels: [...props.labels],
-  datasets: [...props.datasets],
-};
+  datasets: props.datasets.map((dataset, index) => resolveDataset(dataset, index)),
+}));
 
-const chartOptions = {
+const chartOptions = computed(() => ({
   animation: false,
   responsive: true,
-  indexAxis: isHorizontalComputed.value ? ('y' as const) : ('x' as const),
+  indexAxis: props.isHorizontal ? ('y' as const) : ('x' as const),
+  maintainAspectRatio: !props.height,
   aspectRatio: props.aspectRatio,
+  font: { family: 'base' },
+  color: '#888',
+  borderColor: '#ddd',
   ticks: { precision: 0 },
   scales: {
-    x: { ticks: { maxRotation: 0, minRotation: 0, align: tickAlign.value, autoSkipPadding: 30 } },
-    y: { beginAtZero: true },
+    x: {
+      stacked: props.isStacked,
+      grid: { display: !props.isDisableGrid },
+      ticks: { maxRotation: 0, minRotation: 0, align: tickAlign.value, autoSkipPadding: 30 },
+    },
+    y: { stacked: props.isStacked, beginAtZero: true, grid: { display: !props.isDisableGrid } },
   },
   plugins: {
-    legend: { display: isShowLegendComputed.value, position: 'bottom' as const, align: 'start' as const },
+    legend: { display: props.isShowLegend, position: props.legendPosition, align: 'start' as const },
+    tooltip: { enabled: !props.isDisableTooltip },
   },
-};
+  datasets: {
+    bar: {
+      barThickness: props.barThickness,
+      maxBarThickness: props.maxBarThickness,
+      barPercentage: props.barPercentage,
+      categoryPercentage: props.categoryPercentage,
+      borderRadius: props.borderRadius,
+    },
+    line: {
+      borderWidth: props.lineWidth,
+      tension: props.tension,
+      fill: props.fillOpacity > 0,
+      pointRadius: props.pointRadius,
+      pointHoverRadius: props.pointRadius + 1,
+    },
+  },
+}));
+
+function pickColor(value: string | string[] | undefined, index: number): string | undefined {
+  return Array.isArray(value) ? value[index % value.length] : value;
+}
+
+function withAlpha(value: string, alpha: number): string {
+  return alpha ? (color(value)?.alpha(alpha).rgbString() ?? value) : value;
+}
+
+function resolveDataset(dataset: IDataset, index: number): IDataset {
+  const paletteColor = pickColor(props.colors, index);
+  const background = pickColor(props.backgroundColor, index) ?? dataset.backgroundColor ?? paletteColor;
+  const border = pickColor(props.borderColor, index) ?? dataset.borderColor ?? paletteColor;
+  const isPieBordered = props.type === 'Pie' && !!props.pieBorderColor;
+  const fillAlpha = props.type === 'Line' ? props.fillOpacity : 0;
+
+  return {
+    ...dataset,
+    backgroundColor: background ? withAlpha(background, fillAlpha) : undefined,
+    borderColor: isPieBordered ? props.pieBorderColor : border,
+    borderWidth: isPieBordered ? props.pieBorderWidth : dataset.borderWidth,
+  };
+}
 </script>
 
 <style module lang="scss">
