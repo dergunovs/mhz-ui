@@ -12,7 +12,7 @@ const meta = preview.meta({
   args: {},
   argTypes: {
     layout: {
-      options: ['primary', 'secondary', 'plain', 'accent', 'gradient'],
+      options: ['primary', 'secondary', 'plain', 'accent', 'gradient', 'cta'],
     },
     type: {
       options: ['submit', 'button'],
@@ -35,5 +35,19 @@ export const Icon = meta.story({
     setup: () => ({ args, DEFAULT_SLOT, IconTest }),
 
     template: html` <UiButton v-bind="args" :icon="IconTest">{{DEFAULT_SLOT}}</UiButton>`,
+  }),
+});
+
+export const Cta = meta.story({
+  args: {
+    layout: 'cta',
+    isLargeFont: true,
+    isTall: true,
+  },
+  render: (args) => ({
+    components: { UiButton },
+    setup: () => ({ args, DEFAULT_SLOT }),
+
+    template: html` <UiButton v-bind="args">{{DEFAULT_SLOT}}</UiButton>`,
   }),
 });

@@ -24,7 +24,7 @@ import { FunctionalComponent } from 'vue';
 import { DEFAULT_LAYOUT, DEFAULT_TYPE, DEFAULT_ICON, DEFAULT_ARIA_LABEL } from './constants';
 
 interface IProps {
-  layout?: 'primary' | 'secondary' | 'plain' | 'accent' | 'gradient';
+  layout?: 'primary' | 'secondary' | 'plain' | 'accent' | 'gradient' | 'cta';
   type?: 'submit' | 'button';
   isLargeFont?: boolean;
   isDisabled?: boolean;
@@ -121,6 +121,28 @@ const props = withDefaults(defineProps<IProps>(), {
     }
   }
 
+  &[data-layout='cta'] {
+    overflow: visible;
+    font-weight: 700;
+    background: linear-gradient(340deg, var(--color-accent) 20%, var(--color-accent-light) 96%);
+    border: none;
+    box-shadow: 0 8px 24px var(--color-black-transparent);
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      content: '';
+      border-radius: inherit;
+      box-shadow: 0 0 0 0 var(--color-white-transparent);
+      animation: pulse 2000ms ease-out infinite;
+    }
+
+    &:hover {
+      filter: hue-rotate(15deg);
+    }
+  }
+
   &[data-layout='secondary'] {
     color: var(--color-primary);
     background-color: var(--color-transparent);
@@ -155,6 +177,18 @@ const props = withDefaults(defineProps<IProps>(), {
     &:disabled {
       color: var(--color-gray-dark-extra);
     }
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--color-white-transparent);
+    opacity: 0.6;
+  }
+
+  100% {
+    box-shadow: 0 0 0 32px var(--color-transparent);
+    opacity: 0;
   }
 }
 

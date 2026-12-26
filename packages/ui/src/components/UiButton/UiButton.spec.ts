@@ -98,6 +98,12 @@ describe('UiButton', async () => {
     expect(wrapper.find(button).attributes('data-wrap')).toBe('true');
   });
 
+  it('sets cta layout by props', async () => {
+    await wrapper.setProps({ layout: 'cta' });
+
+    expect(wrapper.find(button).attributes('data-layout')).toBe('cta');
+  });
+
   it('sets aria-label attribute', async () => {
     expect(wrapper.find(button).attributes('aria-label')).toBe(DEFAULT_ARIA_LABEL);
 
