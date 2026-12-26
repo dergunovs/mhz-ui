@@ -95,17 +95,19 @@ export default defineConfig({
             const jsBasePath = file.slice(0, -3);
             const fileName = path.basename(jsBasePath);
 
-            return jsBasePath === cssBasePath && !/-\w{8}$/.test(fileName);
+            return jsBasePath === cssBasePath && !/-[\w$-]{8}$/.test(fileName);
           });
 
           if (!wrapperFile) continue;
 
           const wrapperContent = fs.readFileSync(path.resolve('dist', wrapperFile), 'utf8');
           const hashImportMatch = wrapperContent.match(
-            new RegExp(String.raw`from\s+["']\.?\.?/(${cssFileName}-\w{8}\.js)["']`)
+            new RegExp(String.raw`from\s+["']\.?\.?/(${cssFileName}-[\w$-]{8}\.js)["']`)
           );
 
-          const targetFile = hashImportMatch ? hashImportMatch[1] : wrapperFile;
+          const hashedChunk = new RegExp(String.raw`^${cssFileName}-[\w$-]{8}\.js$`);
+          const fallbackChunk = jsFiles.find((file) => hashedChunk.test(path.basename(file)));
+          const targetFile = hashImportMatch ? hashImportMatch[1] : (fallbackChunk ?? wrapperFile);
 
           if (!jsFiles.includes(targetFile)) continue;
 
